@@ -43,7 +43,7 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node scripts/check-site.js .
+      - run: node dev/check-site.js .
       - name: 鍵・トークンの混入（履歴を含む）
         uses: gitleaks/gitleaks-action@v2
         env:

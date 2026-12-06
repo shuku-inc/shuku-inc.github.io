@@ -3,15 +3,15 @@
   "private": true,
   "description": "SHUKU サイトの品質点検（公開物ではなく、開発用の道具だけ）",
   "scripts": {
-    "lint:html": "git ls-files \"*.html\" | xargs html-validate",
-    "lint:css": "stylelint \"css/**/*.css\"",
-    "lint:js": "eslint js",
-    "format:check": "prettier --check \"**/*.{html,css,js,json,md,yml}\"",
-    "format": "prettier --write \"**/*.{html,css,js,json,md,yml}\"",
-    "check:safety": "node scripts/check-site.js .",
+    "lint:html": "git ls-files \"*.html\" | xargs html-validate -c dev/config/.htmlvalidate.json",
+    "lint:css": "stylelint --config dev/config/.stylelintrc.json \"css/**/*.css\"",
+    "lint:js": "eslint -c dev/config/eslint.config.mjs js",
+    "format:check": "prettier --config dev/config/.prettierrc.json --check \"**/*.{html,css,js,json,md,yml}\"",
+    "format": "prettier --config dev/config/.prettierrc.json --write \"**/*.{html,css,js,json,md,yml}\"",
+    "check:safety": "node dev/check-site.js .",
     "serve": "http-server . -p 8080 -s",
-    "test:a11y": "pa11y-ci --config .pa11yci.json",
-    "test:lighthouse": "lhci autorun",
+    "test:a11y": "pa11y-ci --config dev/config/.pa11yci.json",
+    "test:lighthouse": "lhci autorun --config=dev/config/lighthouserc.json",
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js && npm run format:check && npm run check:safety"
   },
   "devDependencies": {
