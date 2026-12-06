@@ -48,10 +48,11 @@ jobs:
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # サイトは /css/style.css のようなルート始まりのリンクを使うため、lychee にサイトのルートを教えないと解決できず誤検知になる
       - name: 内部リンク（オフライン）
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --include-fragments --no-progress "**/*.html"
+          args: --offline --root-dir "${{ github.workspace }}" --include-fragments --no-progress "**/*.html"
           fail: true
 
   quality:
@@ -82,5 +83,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --max-retries 2 --accept 200,403,429 "**/*.html"
+          args: --root-dir "${{ github.workspace }}" --no-progress --max-retries 2 --accept 200,403,429 "**/*.html"
           fail: false
