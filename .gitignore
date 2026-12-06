@@ -34,3 +34,7 @@ AGENTS.md
 # CI の道具
 node_modules/
 .lighthouseci/
+
+# 仕様書（リバースエンジニアリング成果物・内部向け。公開リポジトリには含めない）
+.kiro/
+.claude/
