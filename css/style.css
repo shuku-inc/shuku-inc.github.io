@@ -286,7 +286,7 @@ ul {
 }
 
 .pattern-bg {
-  background-image: url("../assets/illustrations/pattern-lines.svg");
+  background-image: url("../assets/illustrations/patterns/pattern-lines.svg");
   background-repeat: repeat;
 }
 
@@ -902,4 +902,15 @@ body.game-fullscreen-lock {
 /* 見出しの直下にカードを置くときの余白 */
 .section-title + .news-card {
   margin-top: var(--space-4);
+}
+
+/* 縦が短い画面（横向きのスマホなど）でも全部のタブを出す。
+   中央寄せのままだと上下がはみ出して押せないため、入りきらないときは上から並べてスクロールできるようにする */
+@media (width <= 860px) {
+  .nav-list {
+    justify-content: safe center;
+    overflow-y: auto;
+    padding: var(--space-3) 0;
+    gap: min(var(--space-4), 3vh);
+  }
 }

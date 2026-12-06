@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// shuku-site の公開前点検（依存なし）。使い方: node scripts/check-site.js [サイトのフォルダ]
+// shuku-site の公開前点検（依存なし）。使い方: node dev/check-site.js [サイトのフォルダ]
 // FAIL: 公開してはいけない記述・壊れたリンクなど（終了コード1）／WARN: 直したほうがよい点
 const fs = require("fs");
 const path = require("path");
 
-const root = path.resolve(process.argv[2] || path.join(__dirname, "..", "shuku-site"));
+const root = path.resolve(process.argv[2] || path.join(__dirname, ".."));
 let fail = 0,
   warn = 0;
 const ng = (m) => {
@@ -49,7 +49,7 @@ if (!files.length)
 const rel = (p) => path.relative(root, p).replace(/\\/g, "/");
 const TEXT = /\.(html|css|js|json|md|txt|svg|xml|yml|yaml)$/i;
 // 点検の道具や設定自体は検査の対象にしない（パターンの文字列が入っているため）
-const SELF = /^(scripts\/check-site\.js|\.github\/|package(-lock)?\.json$)/;
+const SELF = /^(dev\/|\.github\/|package(-lock)?\.json$)/;
 
 // 1. 公開してはいけない内部向けの記述
 const SECRET = [

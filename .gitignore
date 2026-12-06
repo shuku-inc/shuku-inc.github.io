@@ -20,13 +20,13 @@ assets/illustrations/icons/*
 !assets/illustrations/icons/icon-chat.svg
 !assets/illustrations/icons/icon-mail.svg
 
-assets/illustrations/illust-*.svg
-!assets/illustrations/illust-ai-conversation.svg
+assets/illustrations/scenes/illust-*.svg
+!assets/illustrations/scenes/illust-ai-conversation.svg
 
-assets/illustrations/pattern-grid.svg
-assets/illustrations/pattern-waves.svg
-assets/illustrations/pattern-dots-scatter.svg
-assets/illustrations/pattern-arc.svg
+assets/illustrations/patterns/pattern-grid.svg
+assets/illustrations/patterns/pattern-waves.svg
+assets/illustrations/patterns/pattern-dots-scatter.svg
+assets/illustrations/patterns/pattern-arc.svg
 
 # 内部向けの作業ルール（非公開）
 AGENTS.md
