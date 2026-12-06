@@ -2,12 +2,18 @@
   "defaults": {
     "standard": "WCAG2AA",
     "timeout": 30000,
-    "chromeLaunchConfig": { "args": ["--no-sandbox"] }
+    "chromeLaunchConfig": {
+      "args": ["--no-sandbox"]
+    }
   },
   "urls": [
     "http://localhost:8080/",
     "http://localhost:8080/about/",
     "http://localhost:8080/contact/",
-    "http://localhost:8080/game/"
+    "http://localhost:8080/game/",
+    "http://localhost:8080/apply/",
+    "http://localhost:8080/course/",
+    "http://localhost:8080/event/",
+    "http://localhost:8080/event/2026-08-kids-ai/"
   ]
 }

@@ -443,7 +443,7 @@ ul {
 }
 
 .qa__mark {
-  color: var(--color-gold);
+  color: var(--color-gold-text);
   font-weight: 700;
 }
 
@@ -686,6 +686,8 @@ body.game-fullscreen-lock {
 
 .footer-nav {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-3);
 }
 
@@ -798,7 +800,7 @@ body.game-fullscreen-lock {
   }
 }
 
-@media (width <= 720px) {
+@media (width <= 860px) {
   .nav-list {
     position: fixed;
     inset: 64px 0 0;
@@ -836,4 +838,68 @@ body.game-fullscreen-lock {
     width: 120px;
     height: 120px;
   }
+}
+
+/* ------------------------------------------------------------
+   下層ページ（申込・講座・イベント）
+   ------------------------------------------------------------ */
+.hero--sub {
+  padding-bottom: var(--space-4);
+}
+
+.hero__title--sub {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+/* 過去イベントの一覧。カード全体を押せるようにする */
+.event-list {
+  max-width: 720px;
+  margin: var(--space-4) auto 0;
+}
+
+.event-link {
+  display: grid;
+  gap: var(--space-1);
+  border: 1px solid var(--color-gray);
+  padding: var(--space-4);
+}
+
+.event-link:hover,
+.event-link:focus-visible {
+  border-color: var(--color-gold);
+}
+
+.event-link__title {
+  font-weight: 700;
+}
+
+/* 講座の日程表。狭い画面でも横にはみ出さないよう文字を折り返す */
+.lesson-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.lesson-table caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+.lesson-table th,
+.lesson-table td {
+  border-bottom: 1px solid var(--color-gray);
+  padding: 8px 6px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.lesson-table td:nth-child(-n + 2) {
+  white-space: nowrap;
+}
+
+/* 見出しの直下にカードを置くときの余白 */
+.section-title + .news-card {
+  margin-top: var(--space-4);
 }
