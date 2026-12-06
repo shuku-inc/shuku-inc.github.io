@@ -47,14 +47,14 @@ npm ci
 
 ## よく使うコマンド
 
-| コマンド | 内容 |
-|---|---|
-| `npm run serve` | ローカル確認用サーバーを起動（<http://localhost:8080>） |
-| `npm run lint` | HTML・CSS・JS・整形・安全点検をまとめて実行 |
-| `npm run format` | Prettier で整形 |
-| `npm run check:safety` | 内部向けの記述・鍵の混入・リンク切れを点検 |
-| `npm run test:a11y` | アクセシビリティ点検（先に `npm run serve` を起動しておく） |
-| `npm run test:lighthouse` | Lighthouse 計測（結果は `.lighthouseci/`、Git 管理外） |
+| コマンド                  | 内容                                                        |
+| ------------------------- | ----------------------------------------------------------- |
+| `npm run serve`           | ローカル確認用サーバーを起動（<http://localhost:8080>）     |
+| `npm run lint`            | HTML・CSS・JS・整形・安全点検をまとめて実行                 |
+| `npm run format`          | Prettier で整形                                             |
+| `npm run check:safety`    | 内部向けの記述・鍵の混入・リンク切れを点検                  |
+| `npm run test:a11y`       | アクセシビリティ点検（先に `npm run serve` を起動しておく） |
+| `npm run test:lighthouse` | Lighthouse 計測（結果は `.lighthouseci/`、Git 管理外）      |
 
 ## 公開
 
