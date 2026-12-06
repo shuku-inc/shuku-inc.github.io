@@ -12,7 +12,7 @@ shuku-site/
 │   └─ event/2026-08-kids-ai/       8月の回の詳細ページ
 ├─ robots.txt / sitemap.xml / favicon.ico / google….html   検索エンジン向け（ルート固定）
 │
-├─ css/style.css                    全ページ共通のスタイル（デザイン基盤に準拠）
+├─ css/style.css                    全ページ共通のスタイル（SHUKU Design System v1.0）
 ├─ js/main.js                       共通スクリプト（メニュー等）
 ├─ assets/
 │   ├─ logo/                        ロゴ・ファビコン
@@ -63,7 +63,6 @@ PR のたびに CI（`.github/workflows/check.yml`）が点検を実行します
 
 ## デザイン・素材の方針
 
-- デザインは「デザイン基盤」（動き・形・余白・アクセシビリティ・性能）に準拠する。ホバーの影・スクロール連動の3Dカメラ・カードフリップを採用。UI の実装ではアクセシビリティとレスポンシブ対応も必ず満たす。
-- 動きの演出には GSAP（版固定・SRI 付き、`js/main.js` から読み込み）を使う。動きを減らす設定・データ節約・描画が遅い端末では静止表示になる。
+- デザインは「SHUKU Design System v1.0」に準拠する。UI の実装ではアクセシビリティとレスポンシブ対応も必ず満たす。
 - ロゴ（`assets/logo/shuku-logo.png`）は AI による再生成・改変をしない。
 - 組織責任者の写真（`assets/images/founder.jpg`）は AI 生成ではなく本人の実写真を使う。

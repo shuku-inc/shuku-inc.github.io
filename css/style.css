@@ -1,8 +1,7 @@
 /* ============================================================
-   SHUKU サイト共通スタイル（デザイン基盤に準拠）
-   カラー: Paper White / Deep Navy / Gold / Light Gray（配色・書体は従来のまま）
-   動き: 静止時は影なし。ホバーで影と浮き上がり、ヒーローはスクロール連動の
-         3Dカメラ（rotateYのみ）、講座はカードフリップ。動きを減らす設定では静止表示。
+   SHUKU Design System v1.0 準拠のベーススタイル
+   カラー: Paper White / Deep Navy / Gold / Light Gray
+   装飾: 和柄・幾何学のみ／グラデーション・ドロップシャドウ・3D禁止
    ============================================================ */
 
 :root {
@@ -23,31 +22,6 @@
   --space-8: 128px;
   --max-width: 1080px;
   --transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* --- 動きのトークン（新規のホバー・色変化はこちらを使う）--- */
-  --dur-fast: 280ms; /* 色の変化 */
-  --dur-base: 350ms; /* 色＋小さな移動（ボタン等） */
-  --dur-move: 450ms; /* ホバーで浮く移動 */
-  --dur-reveal: 1000ms; /* 出現のフェード */
-  --dur-reveal-move: 1200ms; /* 出現の移動 */
-  --stagger-step: 90ms; /* 出現の連鎖。(index % 6) × 90ms */
-  --ease-ui: cubic-bezier(0.22, 0.61, 0.36, 1); /* ホバー・遷移の標準 */
-  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1); /* 出現（速く入って静かに止まる） */
-  --lift-row: -2px; /* 行リストのホバー */
-  --lift-button: -2px; /* ボタンのホバー */
-  --lift-card: -4px; /* リンクカードのホバー */
-  --reveal-offset: 34px; /* 出現前の下方向オフセット */
-
-  /* 影はホバーとオーバーレイだけに使う（静止時は1pxの枠線のみ）。色はDeep Navyのアルファ */
-  --shadow-hover: 0 2px 4px rgb(13 35 58 / 6%), 0 24px 44px -24px rgb(13 35 58 / 35%);
-
-  /* フォーカスリング（暗い面ではGoldに差し替える） */
-  --focus-ring: 2px solid var(--color-navy);
-  --focus-offset: 2px;
-
-  /* 画面遷移の時間 */
-  --tr-fast: 200ms;
-  --tr-flip: 600ms; /* カードフリップ */
 }
 
 /* ------------------------------------------------------------
@@ -79,14 +53,6 @@ img {
 a {
   color: inherit;
   text-decoration: none;
-}
-
-/* すべてのリンク・ボタンにキーボード用のフォーカスリングを出す（ホバーと同じ強さの視覚変化）。
-   outline を消さない。暗い面では --focus-ring を Gold に差し替える */
-a:focus-visible,
-button:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-offset);
 }
 
 h1,
@@ -263,13 +229,6 @@ ul {
   opacity: 0.85;
 }
 
-.section-head {
-  max-width: 640px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
-}
-
 .text-center {
   text-align: center;
   margin-left: auto;
@@ -306,7 +265,7 @@ ul {
 }
 
 .hero__title .accent {
-  color: var(--color-gold-text); /* 明るい背景でコントラスト比3:1以上を満たす文字用の金色 */
+  color: var(--color-gold);
 }
 
 .hero__illustration {
@@ -376,22 +335,13 @@ ul {
   font-size: 0.9rem;
   letter-spacing: 0.08em;
   transition:
-    background var(--dur-base) var(--ease-ui),
-    border-color var(--dur-base) var(--ease-ui),
-    color var(--dur-base) var(--ease-ui),
-    transform var(--dur-base) var(--ease-ui),
-    box-shadow var(--dur-base) var(--ease-ui);
+    background var(--transition),
+    color var(--transition),
+    transform var(--transition);
 }
 
-/* ホバーの動きは、マウスなどホバーできる端末だけに付ける */
-@media (hover: hover) {
-  .btn:hover {
-    transform: translateY(var(--lift-button));
-  }
-
-  .btn--primary:hover {
-    box-shadow: var(--shadow-hover);
-  }
+.btn:hover {
+  transform: translateY(-2px);
 }
 
 .btn--primary {
@@ -774,10 +724,10 @@ body.game-fullscreen-lock {
 /* stylelint-disable-next-line no-descending-specificity -- 対象の要素・プロパティが重ならず、順序を入れ替えても見た目は変わらない（疑似フルスクリーン用の上書きは意図して先に置いている） */
 .reveal {
   opacity: 0;
-  transform: translateY(var(--reveal-offset));
+  transform: translateY(24px);
   transition:
-    opacity var(--dur-reveal) var(--ease-reveal),
-    transform var(--dur-reveal-move) var(--ease-reveal);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.is-visible {
@@ -787,21 +737,33 @@ body.game-fullscreen-lock {
 
 .reveal-stagger > * {
   opacity: 0;
-  transform: translateY(var(--reveal-offset));
+  transform: translateY(20px);
   transition:
-    opacity var(--dur-reveal) var(--ease-reveal),
-    transform var(--dur-reveal-move) var(--ease-reveal);
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-stagger.is-visible > * {
   opacity: 1;
   transform: translateY(0);
-
-  /* --i は main.js が子の順番（0〜5を繰り返す）として付ける。5つ以上でも連鎖する */
-  transition-delay: calc(var(--i, 0) * var(--stagger-step));
 }
 
-/* 動きを減らす設定: 位置・大きさ・回転・奥行きが変わる動きをすべて止める（内容は同じ） */
+.reveal-stagger.is-visible > *:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.reveal-stagger.is-visible > *:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.reveal-stagger.is-visible > *:nth-child(3) {
+  transition-delay: 0.25s;
+}
+
+.reveal-stagger.is-visible > *:nth-child(4) {
+  transition-delay: 0.35s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -812,16 +774,6 @@ body.game-fullscreen-lock {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-
-  .btn,
-  .event-link {
-    transition: none;
-  }
-
-  .btn:hover,
-  .event-link:hover {
-    transform: none;
   }
 }
 
@@ -910,23 +862,11 @@ body.game-fullscreen-lock {
   gap: var(--space-1);
   border: 1px solid var(--color-gray);
   padding: var(--space-4);
-  transition:
-    transform var(--dur-move) var(--ease-ui),
-    box-shadow var(--dur-move) var(--ease-ui),
-    border-color var(--dur-move) var(--ease-ui);
 }
 
 .event-link:hover,
 .event-link:focus-visible {
   border-color: var(--color-gold);
-}
-
-/* リンクカードはホバーで浮き上がり、影が立ち上がる（静止時は影なし） */
-@media (hover: hover) {
-  .event-link:hover {
-    transform: translateY(var(--lift-card));
-    box-shadow: var(--shadow-hover);
-  }
 }
 
 .event-link__title {
@@ -972,306 +912,5 @@ body.game-fullscreen-lock {
     overflow-y: auto;
     padding: var(--space-3) 0;
     gap: min(var(--space-4), 3vh);
-  }
-}
-
-/* ------------------------------------------------------------
-   画面遷移（ページ間のクロスフェード）
-   対応ブラウザでは、ページを移るときに旧→新を重ねて切り替える（#3 クロスフェード）。
-   非対応ブラウザでは通常の遷移になるだけで、内容は変わらない
-   ------------------------------------------------------------ */
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: var(--tr-fast);
-}
-
-/* ------------------------------------------------------------
-   スクロールの進捗バー（グラデーションは進捗バーだけに使う）
-   ------------------------------------------------------------ */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 101;
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-navy), var(--color-gold));
-  transform: scaleX(0);
-  transform-origin: left;
-  pointer-events: none;
-}
-
-/* ------------------------------------------------------------
-   映画的なヒーロー（全ページ共通）
-   構造: .hero[data-cine] の中に、画面に張り付く「舞台」(.cine__stage) と、
-   普通にスクロールする本文(.container)を同じマスに重ねる。
-   カメラが動かすのは舞台の層だけで、文字は文書の流れに置く。
-   舞台はJSが差し込む。JSが無くても本文は同じ位置で読める
-   ------------------------------------------------------------ */
-.hero[data-cine] {
-  --cine-stage-h: 100svh; /* 舞台の高さ */
-  --cine-len: 230svh; /* 章の長さ（行程は長さ − 舞台の高さ） */
-
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding: 0;
-  overflow: clip; /* hidden だと sticky が効かなくなるため clip を使う */
-}
-
-/* 下層ページは短めの章にする（行程0.85画面）。舞台は画面いっぱいにして、下に空白が出ないようにする */
-.hero[data-cine="sub"] {
-  --cine-len: 185svh;
-}
-
-.hero[data-cine] > * {
-  grid-area: 1 / 1;
-}
-
-.hero[data-cine] > .container {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  min-height: var(--cine-len);
-  padding-top: calc(var(--cine-stage-h) * 0.2);
-}
-
-.cine__stage {
-  position: sticky;
-  top: 0;
-  z-index: 0;
-  align-self: start;
-  height: var(--cine-stage-h);
-  overflow: clip;
-  pointer-events: none;
-}
-
-/* カメラ。perspective を持つだけで、自身は変形しない */
-.cine__cam {
-  position: absolute;
-  inset: 0;
-  perspective: 1200px;
-}
-
-.cine__layer {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-html[data-motion="cinema"] .cine__layer {
-  will-change: transform;
-}
-
-.cine__layer--pattern {
-  background: url("../assets/illustrations/patterns/pattern-circles.svg") repeat;
-  background-size: 360px;
-  opacity: 0.3;
-}
-
-.cine__layer--rings {
-  align-items: center;
-}
-
-.cine__ring {
-  position: absolute;
-  border: 1px solid var(--color-gold);
-  border-radius: 50%;
-  opacity: 0.55;
-}
-
-.cine__ring:nth-child(1) {
-  width: 46vmin;
-  height: 46vmin;
-  left: 8%;
-  top: 14%;
-}
-
-.cine__ring:nth-child(2) {
-  width: 30vmin;
-  height: 30vmin;
-  right: 10%;
-  top: 30%;
-}
-
-.cine__ring:nth-child(3) {
-  width: 64vmin;
-  height: 64vmin;
-  right: -14vmin;
-  bottom: -26vmin;
-}
-
-.cine__scene {
-  width: min(92%, 900px);
-  height: auto;
-  opacity: 0.6;
-}
-
-.cine__hint {
-  position: absolute;
-  left: 50%;
-  bottom: var(--space-3);
-  transform: translateX(-50%);
-  font-size: 0.7rem;
-  letter-spacing: 0.3em;
-  color: var(--color-navy);
-}
-
-/* 「動きを止める」ボタン（映画的な演出があるページに出す） */
-.motion-toggle {
-  position: fixed;
-  left: var(--space-2);
-  bottom: var(--space-2);
-  z-index: 102;
-  padding: 6px 14px;
-  border: 1px solid var(--color-navy);
-  background: var(--color-bg);
-  color: var(--color-navy);
-  font: inherit;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-}
-
-/* 動きを減らす設定: 舞台を出さず、通常の高さのヒーローにする（内容は同じ） */
-@media (prefers-reduced-motion: reduce) {
-  .hero[data-cine] {
-    display: block;
-    padding: var(--space-8) 0 var(--space-4);
-  }
-
-  .hero[data-cine] > .container {
-    min-height: 0;
-    padding-top: 0;
-  }
-
-  .cine__stage,
-  .scroll-progress,
-  .motion-toggle {
-    display: none;
-  }
-}
-
-/* ------------------------------------------------------------
-   カードフリップ（表裏で説明を見せる）
-   親に perspective を付け、表と裏をそれぞれ rotateY で回す。
-   preserve-3d は使わず、裏面は backface-visibility: hidden で隠す。
-   1回の操作で1回だけ反転する。ボタンなので Enter / Space でも反転できる
-   ------------------------------------------------------------ */
-.flip-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-3);
-  margin-top: var(--space-5);
-}
-
-.flip {
-  position: relative;
-  height: 220px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: center;
-  cursor: pointer;
-  perspective: 1000px;
-  transition: transform var(--dur-move) var(--ease-ui);
-}
-
-.flip__face {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  border: 1px solid var(--color-gray);
-  background: var(--color-bg);
-  backface-visibility: hidden;
-  transition:
-    transform var(--tr-flip) var(--ease-ui),
-    box-shadow var(--dur-move) var(--ease-ui),
-    border-color var(--dur-move) var(--ease-ui);
-}
-
-.flip__face--back {
-  border-color: var(--color-gold);
-  transform: rotateY(180deg);
-}
-
-.flip__title {
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.flip__hint {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  color: var(--color-gold-text);
-}
-
-.flip[aria-pressed="true"] .flip__face--front {
-  transform: rotateY(-180deg);
-}
-
-.flip[aria-pressed="true"] .flip__face--back {
-  transform: rotateY(0);
-}
-
-@media (hover: hover) {
-  .flip:hover {
-    transform: translateY(var(--lift-card));
-  }
-
-  .flip:hover .flip__face {
-    border-color: var(--color-gold);
-    box-shadow: var(--shadow-hover);
-  }
-}
-
-@media (width <= 860px) {
-  .flip-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .flip {
-    height: 180px;
-  }
-}
-
-/* 動きを減らす設定: 回転せず、表と裏をクロスフェードで切り替える（内容は欠けない） */
-@media (prefers-reduced-motion: reduce) {
-  .flip,
-  .flip:hover {
-    transform: none;
-    transition: none;
-  }
-
-  .flip__face {
-    backface-visibility: visible;
-    transition: opacity var(--tr-fast) linear;
-  }
-
-  .flip .flip__face--back {
-    transform: none;
-    opacity: 0;
-  }
-
-  .flip[aria-pressed="true"] .flip__face--front {
-    transform: none;
-    opacity: 0;
-  }
-
-  .flip[aria-pressed="true"] .flip__face--back {
-    transform: none;
-    opacity: 1;
   }
 }
