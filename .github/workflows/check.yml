@@ -45,7 +45,7 @@ jobs:
         with: { node-version: 22 }
       - run: node dev/check-site.js .
       - name: 鍵・トークンの混入（履歴を含む）
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # サイトは /css/style.css のようなルート始まりのリンクを使うため、lychee にサイトのルートを教えないと解決できず誤検知になる
