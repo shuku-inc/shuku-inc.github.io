@@ -59,12 +59,54 @@
       </div>
     </header>
     <main>
-      <section class="hero hero--sub">
+      <section class="hero hero--sub" data-cine="sub" data-cine-path="orbit" data-cine-scene="talk">
         <div class="container">
           <span class="section-eyebrow">COURSE</span>
           <h1 class="hero__title hero__title--sub">講座</h1>
         </div>
       </section>
+
+      <!-- 学びの3本柱。カードを押すと裏返って説明が出る（カードフリップ）。
+           【仮置き】裏面の文は、トップの説明文（meta description）の内容を短くしたもの。確定したら差し替える -->
+      <section class="section--tight">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-eyebrow">CURRICULUM</span>
+            <h2 class="section-title text-center">学びの3本柱</h2>
+            <p class="section-lead text-center">カードを押すと、裏返って説明が出ます。</p>
+          </div>
+          <div class="flip-grid reveal-stagger">
+            <button type="button" class="flip" aria-pressed="false">
+              <span class="flip__face flip__face--front">
+                <span class="flip__title">プログラミング基礎</span>
+                <span class="flip__hint en">TAP</span>
+              </span>
+              <span class="flip__face flip__face--back">
+                <span>Python・HTML・CSS・JavaScript など、土台になる基礎を学びます。</span>
+              </span>
+            </button>
+            <button type="button" class="flip" aria-pressed="false">
+              <span class="flip__face flip__face--front">
+                <span class="flip__title">AIで作る</span>
+                <span class="flip__hint en">TAP</span>
+              </span>
+              <span class="flip__face flip__face--back">
+                <span>AIと話しながら、自分のアイデアをかたちにします。</span>
+              </span>
+            </button>
+            <button type="button" class="flip" aria-pressed="false">
+              <span class="flip__face flip__face--front">
+                <span class="flip__title">AIを作る</span>
+                <span class="flip__hint en">TAP</span>
+              </span>
+              <span class="flip__face flip__face--back">
+                <span>AIの仕組みに踏み込み、より本格的な学びへつなげます。</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <section class="section--tight">
         <div class="container">
           <div class="news-card">
