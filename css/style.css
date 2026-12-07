@@ -10,6 +10,8 @@
   --color-gold: #c7a86d; /* Gold */
   --color-gold-text: #8a6a2a; /* 明るい背景の上の金色文字用（Goldのままだとコントラスト比が2.2:1しかなく読みにくいため、4.5:1以上に暗くした） */
   --color-gray: #e9e9e9; /* Light Gray */
+  --color-blue: #153d5c; /* ロゴの青。ヘッダーの地に使う */
+  --color-beige: #d6c6ab; /* ロゴのベージュ */
   --font-jp: "Noto Sans JP", "Hiragino Sans", sans-serif;
   --font-en: "Inter", "Helvetica Neue", arial, sans-serif;
   --space-1: 8px;
@@ -20,6 +22,8 @@
   --space-6: 64px;
   --space-7: 96px;
   --space-8: 128px;
+  --radius-s: 12px; /* ボタンやラベルの角丸 */
+  --radius-l: 20px; /* カードや枠の角丸 */
   --max-width: 1080px;
   --transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -88,42 +92,31 @@ ul {
 
 /* ------------------------------------------------------------
    ヘッダー・ナビゲーション
+   SHUKUの青の箱を、画面の上に少し浮かせて固定する
    ------------------------------------------------------------ */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid var(--color-gray);
-  transition:
-    padding var(--transition),
-    box-shadow var(--transition);
+  padding: 12px 12px 0;
 }
 
-/* 背景のぼかしは疑似要素側に持たせる。
-   backdrop-filterを.site-header自身に付けると、position:fixedの
-   モバイルナビ(.nav-list)がヘッダーを基準に配置されてしまう
-  （filter/backdrop-filterを持つ要素は固定要素の新しい包含ブロックになる仕様のため）。 */
-.site-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: rgb(250 249 246 / 88%);
-  backdrop-filter: blur(8px);
-}
-
+/* 箱そのもの。backdrop-filter や transform は付けない
+   （付けると、中の position:fixed のモバイルメニューが箱を基準に配置されてしまう） */
 .site-header .container {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-top: var(--space-3);
-  padding-bottom: var(--space-3);
-  transition: padding var(--transition);
+  gap: var(--space-2);
+  max-width: 1200px;
+  padding: 20px 22px 20px 28px;
+  border-radius: var(--radius-l);
+  background: var(--color-blue);
+  color: #fff;
+  box-shadow: 0 12px 30px rgb(13 35 58 / 22%);
 }
 
-.site-header.is-scrolled .container {
-  padding-top: var(--space-1);
-  padding-bottom: var(--space-1);
+.site-header nav {
+  margin-left: auto;
 }
 
 .brand {
@@ -132,16 +125,110 @@ ul {
   gap: var(--space-1);
   font-weight: 700;
   font-size: 1.05rem;
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
 }
 
-.brand img {
-  height: 32px;
-  width: auto;
+/* 左上のマーク。白い丸はSVGの中に描いてあるので、ここは大きさだけを決める */
+.brand__mark {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+/* 左上のロゴ（マークと文字）は、ほかのボタンと同じ動きにする。
+   背景のないリンクなので、四角い影ではなく、形に沿う影を付ける */
+.brand:hover,
+.brand:focus-visible {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 35%));
+}
+
+/* 押した瞬間は沈ませる */
+.brand:active {
+  transform: translateY(1px);
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 30%));
+}
+
+/* 動きを減らす設定の人には、動かさず下線で反応を示す */
+@media (prefers-reduced-motion: reduce) {
+  .brand {
+    transition: none;
+  }
+
+  .brand:hover,
+  .brand:focus-visible,
+  .brand:active {
+    transform: none;
+    filter: none;
+    text-decoration: underline;
+  }
+}
+
+/* 右端の申込の案内。常に目に入るよう、地の色を反転させる */
+.header-cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--color-beige);
+  color: var(--color-navy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* 矢印だけを別に動かせるようにする */
+.header-cta [aria-hidden] {
+  transition: transform 0.25s ease;
+}
+
+/* 色は変えず、浮き上がりと矢印の移動で「押せる」ことを伝える */
+.header-cta:hover,
+.header-cta:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 30%);
+}
+
+.header-cta:hover [aria-hidden],
+.header-cta:focus-visible [aria-hidden] {
+  transform: translateX(5px);
+}
+
+/* 動きを減らす設定の人には、動かさず下線で反応を示す */
+@media (prefers-reduced-motion: reduce) {
+  .header-cta,
+  .header-cta [aria-hidden] {
+    transition: none;
+  }
+
+  .header-cta:hover,
+  .header-cta:focus-visible {
+    transform: none;
+    text-decoration: underline;
+  }
+
+  .header-cta:hover [aria-hidden],
+  .header-cta:focus-visible [aria-hidden] {
+    transform: none;
+  }
+}
+
+/* display の指定があっても hidden を効かせる */
+.header-cta[hidden] {
+  display: none;
 }
 
 .nav-list {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-3);
   font-size: 0.9rem;
 }
 
@@ -156,8 +243,8 @@ ul {
   left: 0;
   bottom: 0;
   width: 0;
-  height: 1px;
-  background: var(--color-gold);
+  height: 2px;
+  background: var(--color-beige);
   transition: width var(--transition);
 }
 
@@ -171,6 +258,8 @@ ul {
   background: none;
   border: none;
   cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
   padding: var(--space-1);
 }
 
@@ -181,7 +270,8 @@ ul {
   display: block;
   width: 22px;
   height: 1.5px;
-  background: var(--color-navy);
+  margin: 0 auto;
+  background: #fff;
   position: relative;
   transition:
     transform var(--transition),
@@ -246,7 +336,9 @@ ul {
 }
 
 .hero__logo {
-  width: 88px;
+  /* インラインSVGは行内要素なので、block にして左右中央に置く */
+  display: block;
+  width: 72px;
   margin: 0 auto var(--space-4);
 }
 
@@ -298,6 +390,7 @@ ul {
   grid-template-columns: 1fr;
   gap: var(--space-3);
   border: 1px solid var(--color-gray);
+  border-radius: var(--radius-l);
   padding: var(--space-5);
   max-width: 720px;
   margin: 0 auto;
@@ -310,6 +403,7 @@ ul {
   letter-spacing: 0.2em;
   color: var(--color-gold-text);
   border: 1px solid var(--color-gold);
+  border-radius: var(--radius-s);
   padding: 2px 10px;
   width: fit-content;
 }
@@ -332,27 +426,45 @@ ul {
   gap: var(--space-1);
   padding: 14px 32px;
   border: 1px solid var(--color-navy);
+  border-radius: var(--radius-s);
   font-size: 0.9rem;
   letter-spacing: 0.08em;
   transition:
-    background var(--transition),
-    color var(--transition),
-    transform var(--transition);
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
+/* ホバーは全ボタン共通で、色を変えずに浮き上がりと影で伝える（ヘッダーの申込と同じ動き） */
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgb(21 61 92 / 28%);
+}
+
+/* 押した瞬間は沈ませる。ホバーのないスマホでも、押せたことが分かる */
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px rgb(21 61 92 / 24%);
+}
+
+/* 動きを減らす設定の人には、動かさず下線で反応を示す */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:focus-visible,
+  .btn:active {
+    transform: none;
+    box-shadow: none;
+    text-decoration: underline;
+  }
 }
 
 .btn--primary {
   background: var(--color-navy);
   color: var(--color-bg);
-}
-
-.btn--primary:hover {
-  background: var(--color-gold);
-  border-color: var(--color-gold);
-  color: var(--color-navy);
 }
 
 .btn--gold {
@@ -364,11 +476,6 @@ ul {
 .btn--ghost {
   background: transparent;
   color: var(--color-navy);
-}
-
-.btn--ghost:hover {
-  border-color: var(--color-gold);
-  color: var(--color-gold);
 }
 
 /* ------------------------------------------------------------
@@ -430,6 +537,17 @@ ul {
   border-top: none;
 }
 
+/* Q&Aは縦に連なる1つの箱なので、先頭の上と末尾の下だけを丸くする */
+.qa:first-child {
+  border-top-left-radius: var(--radius-l);
+  border-top-right-radius: var(--radius-l);
+}
+
+.qa:last-child {
+  border-bottom-right-radius: var(--radius-l);
+  border-bottom-left-radius: var(--radius-l);
+}
+
 .qa__q,
 .qa__a {
   display: grid;
@@ -459,6 +577,7 @@ ul {
 
 .cta-card {
   border: 1px solid var(--color-gray);
+  border-radius: var(--radius-l);
   padding: var(--space-5);
   text-align: center;
   display: flex;
@@ -480,6 +599,7 @@ ul {
   width: 140px;
   height: 140px;
   border: 1px solid var(--color-gray);
+  border-radius: var(--radius-s);
 }
 
 /* ------------------------------------------------------------
@@ -487,6 +607,7 @@ ul {
    ------------------------------------------------------------ */
 .game-embed {
   border: 1px solid var(--color-gray);
+  border-radius: var(--radius-l);
   overflow: hidden;
 }
 
@@ -505,6 +626,7 @@ ul {
     margin-right: calc(50% - 50vw);
     border-left: 0;
     border-right: 0;
+    border-radius: 0;
   }
 
   .game-embed iframe {
@@ -526,6 +648,7 @@ ul {
   max-width: none;
   margin: 0;
   border: 0;
+  border-radius: 0;
   z-index: 9999;
   background: #000;
 }
@@ -558,6 +681,7 @@ body.game-fullscreen-lock {
 .map-embed {
   margin-top: var(--space-2);
   border: 1px solid var(--color-gray);
+  border-radius: var(--radius-l);
   overflow: hidden;
 }
 
@@ -684,6 +808,14 @@ body.game-fullscreen-lock {
   font-size: 0.85rem;
 }
 
+/* メールアドレスと公式LINEをひとまとまりにして、フッターの右側に並べる */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
@@ -699,15 +831,100 @@ body.game-fullscreen-lock {
   font-size: 0.75rem;
 }
 
+/* 列組みのフッター。ロゴと案内を左右に分け、下段にSNSと連絡先を置く */
+.footer-grid,
+.footer-contacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  width: 100%;
+}
+
+/* フッターのロゴ。SVGは背景がないので、ページの地にそのままなじむ */
+.footer-brand .logo-full {
+  display: block;
+  width: 112px;
+}
+
+/* stylelint-disable-next-line no-descending-specificity -- プロフィール欄とは別の要素で、同じ段落に両方が当たることはない */
+.footer-brand p {
+  margin-top: var(--space-2);
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.footer-columns a {
+  display: block;
+  padding: var(--space-1) 0;
+}
+
+.footer-heading {
+  margin-bottom: var(--space-1);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.footer-contacts {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-gray);
+}
+
+.footer-sns {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+/* InstagramとLINEを横に並べ、入りきらない幅では折り返す */
+.footer-follow {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+}
+
+.footer-columns a:hover,
+.footer-sns:hover {
+  text-decoration: underline;
+}
+
+@media (width <= 640px) {
+  .footer-grid,
+  .footer-contacts {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
+
 /* ------------------------------------------------------------
    お問い合わせ
    ------------------------------------------------------------ */
 .contact-block {
   border: 1px solid var(--color-gray);
+  border-radius: var(--radius-l);
   padding: var(--space-6);
   text-align: center;
   max-width: 560px;
   margin: var(--space-5) auto 0;
+}
+
+/* 封筒のアイコン。画像は block なので、左右の余白を auto にして中央に置く（下の余白はHTML側で指定） */
+.contact-block img {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* LINEのボタンは、メールのボタンの下の段に中央で置く */
+.contact-block .contact-block__line {
+  display: flex;
+  width: fit-content;
+  margin: var(--space-2) auto 0;
 }
 
 .contact-block__email {
@@ -800,11 +1017,31 @@ body.game-fullscreen-lock {
   }
 }
 
-@media (width <= 860px) {
+/* 項目と申込の案内が1行に入らない幅では、項目をメニューにまとめる。申込の案内は出したままにする */
+@media (width <= 1040px) {
+  .site-header nav {
+    order: 3;
+    margin-left: 0;
+  }
+
+  .site-header .container {
+    gap: var(--space-1);
+    padding: 14px 10px 14px 14px;
+  }
+
+  .header-cta {
+    margin-left: auto;
+    padding: 0 10px;
+    font-size: 0.8rem;
+  }
+
   .nav-list {
     position: fixed;
-    inset: 64px 0 0;
+    inset: 92px 12px 12px;
+    border-radius: 18px;
     background: var(--color-bg);
+    color: var(--color-navy);
+    box-shadow: 0 20px 50px rgb(13 35 58 / 22%);
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -812,20 +1049,32 @@ body.game-fullscreen-lock {
     font-size: 1.1rem;
     transform: translateY(-12px);
     opacity: 0;
-    pointer-events: none;
+    visibility: hidden;
     transition:
       opacity var(--transition),
-      transform var(--transition);
+      transform var(--transition),
+      visibility var(--transition);
   }
 
   .nav-list.is-open {
     opacity: 1;
+    visibility: visible;
     transform: translateY(0);
-    pointer-events: auto;
   }
 
   .nav-toggle {
     display: block;
+  }
+}
+
+/* とても狭い画面では文字の「SHUKU」を見た目だけ隠す（読み上げの名前は残す） */
+@media (width <= 360px) {
+  .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
@@ -861,12 +1110,37 @@ body.game-fullscreen-lock {
   display: grid;
   gap: var(--space-1);
   border: 1px solid var(--color-gray);
+  border-radius: var(--radius-l);
   padding: var(--space-4);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
+/* カード型のリンクも、枠の色は変えずにボタンと同じ動きにする */
 .event-link:hover,
 .event-link:focus-visible {
-  border-color: var(--color-gold);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgb(21 61 92 / 18%);
+}
+
+.event-link:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px rgb(21 61 92 / 16%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-link {
+    transition: none;
+  }
+
+  .event-link:hover,
+  .event-link:focus-visible,
+  .event-link:active {
+    transform: none;
+    box-shadow: none;
+    text-decoration: underline;
+  }
 }
 
 .event-link__title {
@@ -906,11 +1180,18 @@ body.game-fullscreen-lock {
 
 /* 縦が短い画面（横向きのスマホなど）でも全部のタブを出す。
    中央寄せのままだと上下がはみ出して押せないため、入りきらないときは上から並べてスクロールできるようにする */
-@media (width <= 860px) {
+@media (width <= 1040px) {
   .nav-list {
     justify-content: safe center;
     overflow-y: auto;
     padding: var(--space-3) 0;
     gap: min(var(--space-4), 3vh);
   }
+}
+
+/* 青いヘッダーの上でも、キーボードの選択位置が見えるようにする（詳細度の順のためファイルの末尾に置く） */
+.site-header a:focus-visible,
+.nav-toggle:focus-visible {
+  outline: 3px solid var(--color-beige);
+  outline-offset: 2px;
 }
