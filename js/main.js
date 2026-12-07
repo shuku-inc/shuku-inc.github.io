@@ -1,24 +1,19 @@
 // SHUKU サイト共通スクリプト
 // Apple.com的な「スクロールで少しずつ要素が現れる」演出と、
-// ヘッダーの縮小・モバイルナビの開閉のみを行う軽量スクリプト。
+// 申込の案内の出し分け・モバイルナビの開閉のみを行う軽量スクリプト。
 
 document.addEventListener("DOMContentLoaded", () => {
-  initHeaderShrink();
+  initHeaderCta();
   initMobileNav();
   initScrollReveal();
 });
 
-// スクロール量に応じてヘッダーの余白を縮める
-function initHeaderShrink() {
-  const header = document.querySelector(".site-header");
-  if (!header) return;
-
-  const onScroll = () => {
-    header.classList.toggle("is-scrolled", window.scrollY > 24);
-  };
-
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+// ヘッダーの申込の案内は、開催日を過ぎたら隠す（終わったイベントへ誘導しないため）。
+// data-until は開催日。日本時間でその日の終わりを過ぎたら hidden にする。
+function initHeaderCta() {
+  const cta = document.querySelector(".header-cta[data-until]");
+  if (!cta) return;
+  cta.hidden = Date.now() > Date.parse(`${cta.dataset.until}T23:59:59+09:00`);
 }
 
 // モバイル幅でのハンバーガーメニュー開閉
