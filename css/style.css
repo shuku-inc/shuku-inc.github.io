@@ -307,6 +307,11 @@ ul {
   margin-bottom: var(--space-2);
 }
 
+/* 中央寄せの小見出しは、1行を丸ごと使わせないと左に残る */
+.section-eyebrow.text-center {
+  display: block;
+}
+
 .section-title {
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   max-width: 22ch;
@@ -476,6 +481,11 @@ ul {
 .btn--ghost {
   background: transparent;
   color: var(--color-navy);
+}
+
+/* カード直下のボタンは格子で横いっぱいに伸びるので、文字を中央に置く */
+.news-card > .btn {
+  justify-content: center;
 }
 
 /* ------------------------------------------------------------
@@ -928,6 +938,7 @@ body.game-fullscreen-lock {
 }
 
 .contact-block__email {
+  display: block;
   font-family: var(--font-en);
   font-size: 1.3rem;
   letter-spacing: 0.02em;
@@ -979,6 +990,15 @@ body.game-fullscreen-lock {
 
 .reveal-stagger.is-visible > *:nth-child(4) {
   transition-delay: 0.35s;
+}
+
+/* JavaScript が使えない環境では、出現の演出をせず最初から表示する */
+@media (scripting: none) {
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
