@@ -1,0 +1,644 @@
+/* 組織概要専用のスタイル。ホームと同じく、固定した背景の上に角丸の面を重ねて章を区切る。
+   このファイルは about/index.html だけが読み込むので、他のページには影響しない（ADR 0013）。 */
+
+/* ------------------------------------------------------------
+   背景と面
+   ------------------------------------------------------------ */
+
+/* 画面より背の高い層を固定して、スクロールしても図形の背景が途切れないようにする */
+.site-bg {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 160vh;
+  background: url("../assets/backgrounds/nordic.svg") center top / cover no-repeat;
+  pointer-events: none;
+}
+
+.chapter {
+  padding: var(--space-4) 12px;
+}
+
+.chapter > .container {
+  max-width: 1120px;
+  padding: var(--space-6) var(--space-5);
+  border-radius: 32px;
+  background: rgb(250 249 246 / 92%);
+  box-shadow: 0 30px 70px rgb(21 61 92 / 16%);
+}
+
+/* フッターはホームと同じ列組み（2026-12-09 オーナー指示。ADR 0016）。
+   home.css は読み込まないので、背景の上の面にする指定をここにも書く */
+.site-footer--wide {
+  margin-top: var(--space-5);
+  border-top: 0;
+  border-radius: 32px 32px 0 0;
+  background: var(--color-bg);
+}
+
+/* ------------------------------------------------------------
+   挿絵の枠
+   ------------------------------------------------------------ */
+.about-stage {
+  margin: 0;
+}
+
+/* 絵の地色と同じ色を敷き、画像の読み込み前でも枠が浮かないようにする */
+.about-stage__frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #c4eadb;
+  box-shadow: 0 24px 50px rgb(21 61 92 / 18%);
+}
+
+.about-stage__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 絵が届くまでの仮の表示。どのプロンプトの絵が入る場所かを示す */
+.about-stage__todo {
+  padding: var(--space-2);
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--color-blue);
+}
+
+.about-stage figcaption {
+  margin-top: var(--space-3);
+  font-weight: 700;
+  text-align: center;
+  word-break: auto-phrase;
+}
+
+/* ------------------------------------------------------------
+   扉：左に言葉、右に大きな絵
+   ------------------------------------------------------------ */
+
+/* 扉だけは面を敷かない（ホームの扉と同じ扱い） */
+.chapter > .about-door {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-5);
+  align-items: center;
+  background: none;
+  box-shadow: none;
+}
+
+/* コーポレートメッセージはページの顔。言葉の途中で折れないよう、切れ目は <wbr> で指定する */
+.about-message {
+  font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.about-door__lead {
+  margin-top: var(--space-3);
+  word-break: auto-phrase;
+}
+
+/* ------------------------------------------------------------
+   本文の部品
+   ------------------------------------------------------------ */
+
+/* きっかけ：本文と絵の2列 */
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-5);
+  align-items: center;
+  margin-top: var(--space-5);
+}
+
+/* 段落の間隔は余白（gap）で取る */
+.about-split__text {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* 長い文章を読みやすくするため、中央の細めの列にまとめる */
+.about-column {
+  max-width: 720px;
+  margin: var(--space-4) auto 0;
+}
+
+.about-subtitle {
+  margin: var(--space-7) 0 var(--space-4);
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.about-wide {
+  max-width: 880px;
+  margin: var(--space-5) auto 0;
+}
+
+/* 名前の由来：絵の下に、左が昔・右が目指す姿であることを文字で示す */
+.era {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-weight: 700;
+}
+
+.era__arrow {
+  flex: 1;
+  height: 2px;
+  background: var(--color-beige);
+}
+
+/* ビジョンとミッションの一文は、説明より一段大きくする */
+.about-statement span {
+  display: block;
+}
+
+.about-statement {
+  max-width: 880px;
+  margin: var(--space-4) auto 0;
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+
+  /* 文節の切れ目で折り返し、言葉が途中で分かれないようにする */
+  word-break: auto-phrase;
+}
+
+/* ------------------------------------------------------------
+   ミッションの好循環
+   広い画面は三角形の輪（上に人づくり、右下に街づくり、左下に産業づくり）
+   ------------------------------------------------------------ */
+.cycle {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "back-up people to-town"
+    "industry to-industry town";
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.cycle__item {
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(21 61 92 / 10%);
+}
+
+.cycle__item--people {
+  grid-area: people;
+}
+
+.cycle__item--town {
+  grid-area: town;
+}
+
+.cycle__item--industry {
+  grid-area: industry;
+}
+
+/* 柱の絵は正方形。地色は3本柱で変える（ホームの3ステップと同じ淡い3色） */
+.cycle__item .about-stage__frame {
+  aspect-ratio: 1;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.cycle__item--people .about-stage__frame {
+  background: #dff2ea;
+}
+
+.cycle__item--town .about-stage__frame {
+  background: #fbefc6;
+}
+
+.cycle__item--industry .about-stage__frame {
+  background: #dbe9f5;
+}
+
+.cycle__body {
+  padding: var(--space-3);
+}
+
+.cycle__body h3 {
+  font-size: 1.2rem;
+}
+
+.cycle__body p {
+  margin-top: var(--space-1);
+}
+
+/* 今動いているのは人づくりだけ、という印 */
+.cycle__now {
+  display: inline-block;
+  margin-left: var(--space-1);
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--color-navy);
+  color: var(--color-bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.cycle__arrow {
+  width: 100%;
+  max-width: 220px;
+  fill: none;
+  stroke: var(--color-blue);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cycle__arrow--to-town {
+  grid-area: to-town;
+  align-self: end;
+  justify-self: start;
+}
+
+.cycle__arrow--to-industry {
+  grid-area: to-industry;
+  align-self: center;
+  justify-self: center;
+}
+
+.cycle__arrow--back-up {
+  grid-area: back-up;
+  align-self: end;
+  justify-self: end;
+}
+
+/* 縦に並ぶ狭い画面でだけ見せる「人づくりへ戻る」の一言 */
+.cycle__return {
+  display: none;
+}
+
+/* ------------------------------------------------------------
+   クレド：3列のカード。各カードは常に1つの説明を見せ、題を押すと同じ場所で入れ替わる（ADR 0015）
+   - 説明はすべて同じ場所に重ねて置くので、カードの高さはいちばん長い説明で決まり、切り替えても変わらない
+   - 切り替えは高さを動かさず、文字の淡いクロスフェードだけにする（カクつきの原因だった高さの瞬間変化をなくす）
+   ------------------------------------------------------------ */
+.credo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+
+  /* 横に並ぶときは、3枚の高さをいちばん高いカードにそろえる（2026-12-09 オーナー指示） */
+  align-items: stretch;
+  margin-top: var(--space-4);
+}
+
+/* --credo-tint はカードごとの淡い色。上の帯と、選んだ行の地に使う */
+.credo__group {
+  --credo-tint: #dff2ea;
+
+  padding: var(--space-4) var(--space-3);
+  border-top: 10px solid var(--credo-tint);
+  border-radius: var(--radius-l);
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(21 61 92 / 10%);
+}
+
+.credo__group--user {
+  --credo-tint: #fbefc6;
+}
+
+.credo__group--society {
+  --credo-tint: #dbe9f5;
+}
+
+.credo__group h3 {
+  font-size: 1.2rem;
+}
+
+.credo__note {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+/* 番号は通し（1〜8）なので、ol の自動番号ではなく題の中に書いた数字で見せる */
+.credo__list {
+  margin-top: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.credo__num {
+  margin-right: 0.2em;
+  font-family: var(--font-en);
+  opacity: 0.6;
+}
+
+.credo__title {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+
+.credo__desc {
+  padding-bottom: var(--space-2);
+  font-size: 0.95rem;
+}
+
+/* JavaScript が動く環境だけ、切り替えの形にする。
+   動かない環境では、題と説明を上から順にすべて読める（上の指定のまま） */
+@media (scripting: enabled) {
+  /* li を箱として消し、題（ボタン）と説明を ol の格子に直接並べる。
+     題は上から順に1行ずつ、説明はすべて最後の同じ1マスに重ねる */
+  .credo__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .credo__item {
+    display: contents;
+  }
+
+  .credo__title {
+    gap: var(--space-1);
+    padding: 0 var(--space-2);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  /* 右端の丸い印。下向きの山形で「下に説明が出る」ことを示す（ADR 0014） */
+  .credo__title::after {
+    content: "";
+    flex: none;
+    width: 28px;
+    height: 28px;
+    margin-left: auto;
+    border: 1.5px solid var(--color-navy);
+    border-radius: 50%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M9 12l5 5 5-5' fill='none' stroke='%230d233a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 100% no-repeat;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  /* 指やカーソルを置いた行は、淡い地で反応を返す */
+  .credo__title:hover {
+    background: color-mix(in srgb, var(--credo-tint) 50%, transparent);
+  }
+
+  /* 選んでいる行：カードの色で地を塗り、印を紺で塗りつぶす */
+  .credo__title[aria-expanded="true"] {
+    background: var(--credo-tint);
+    cursor: default;
+  }
+
+  .credo__title[aria-expanded="true"]::after {
+    background: var(--color-navy)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M9 12l5 5 5-5' fill='none' stroke='%23faf9f6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 100% no-repeat;
+  }
+
+  .credo__title + .credo__desc {
+    /* すべての説明を、題の行より下の同じマス（20行目）に重ねる。
+       途中の空の行は高さ0なので、余白は生まれない */
+    grid-row: 20;
+    grid-column: 1;
+    margin-top: var(--space-2);
+    padding: var(--space-3) var(--space-2) 0;
+    border-top: 1px solid var(--color-gray);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0.25s;
+  }
+
+  /* 選ばれていない説明は場所だけ取り、見えなくする（読み上げからも外れる） */
+  .credo__title[aria-expanded="false"] + .credo__desc {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* 3枚が横に並ぶ幅では、見出し（クルーなど）・題の行・区切り線の高さを3枚でそろえる。
+   カードと一覧を subgrid にして、親の同じ行を共有する（行は 見出し／題3つ／説明 の5つ）。
+   題が2行に折り返しても行ごと伸びるので、ずれない。「社会」は題が2つなので3行目が空く */
+@media (width > 1040px) and (scripting: enabled) {
+  .credo {
+    grid-template-rows: repeat(5, auto);
+    row-gap: 0;
+  }
+
+  .credo__group {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+  }
+
+  .credo__list {
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+  }
+
+  .credo__title + .credo__desc {
+    grid-row: 4;
+  }
+}
+
+/* 1040px以下は3列だと題が不自然に折り返すので、縦1列にする */
+@media (width <= 1040px) {
+  .credo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: reduce) {
+  .credo__title,
+  .credo__title::after,
+  .credo__title + .credo__desc {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   組織責任者と基本情報（広い画面は2つの面を横に並べる）
+   ------------------------------------------------------------ */
+.chapter > .about-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: stretch;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.about-pair__panel {
+  padding: var(--space-6) var(--space-5);
+  border-radius: 32px;
+  background: rgb(250 249 246 / 92%);
+  box-shadow: 0 30px 70px rgb(21 61 92 / 16%);
+}
+
+/* 半分の幅では、写真と紹介文を縦に積む */
+.about-pair .profile {
+  display: block;
+  margin-top: var(--space-4);
+}
+
+.about-pair .profile__photo {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto var(--space-3);
+}
+
+.about-pair .profile__name,
+.about-pair .profile__role {
+  text-align: center;
+}
+
+.about-pair .profile__bio p {
+  margin-top: var(--space-2);
+}
+
+.about-pair .btn {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
+.overview-list {
+  margin-top: var(--space-4);
+}
+
+.overview-list > div {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-gray);
+}
+
+.overview-list dt {
+  opacity: 0.65;
+}
+
+/* 長いメールアドレスが狭い枠からはみ出さないようにする */
+.overview-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------
+   出現の演出：輪の矢印を一度だけ描く。
+   JavaScriptがない場合と動きを減らす設定では、最初から描かれたまま
+   ------------------------------------------------------------ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .cycle.reveal .cycle__arrow path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.9s ease;
+  }
+
+  .cycle.reveal.is-visible .cycle__arrow path {
+    stroke-dashoffset: 0;
+  }
+
+  /* 人づくり→街づくり→産業づくり→人づくりの順に描く */
+  .cycle.reveal.is-visible .cycle__arrow--to-town path {
+    transition-delay: 0.4s;
+  }
+
+  .cycle.reveal.is-visible .cycle__arrow--to-industry path {
+    transition-delay: 1.2s;
+  }
+
+  .cycle.reveal.is-visible .cycle__arrow--back-up path {
+    transition-delay: 2s;
+  }
+}
+
+/* ------------------------------------------------------------
+   画面幅
+   ------------------------------------------------------------ */
+@media (width <= 860px) {
+  .chapter > .container {
+    padding: var(--space-5) var(--space-3);
+  }
+
+  .chapter > .about-door,
+  .about-split,
+  .credo,
+  .chapter > .about-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapter > .about-door,
+  .chapter > .about-pair {
+    padding: 0;
+  }
+
+  .about-pair__panel {
+    padding: var(--space-5) var(--space-3);
+  }
+
+  /* 輪は縦一列にして、矢印は下向きの記号に替える */
+  .cycle {
+    display: flex;
+    flex-direction: column;
+    max-width: 420px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .cycle__arrow {
+    display: none;
+  }
+
+  .cycle__item--people::after,
+  .cycle__item--town::after {
+    content: "↓";
+  }
+
+  .cycle__item::after {
+    display: block;
+    padding-bottom: var(--space-2);
+    font-size: 1.6rem;
+    text-align: center;
+    color: var(--color-blue);
+  }
+
+  .cycle__return {
+    display: block;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-blue);
+  }
+}
+
+@media (width <= 480px) {
+  /* 狭い画面では項目名と内容を縦に積み、メールアドレスが途中で折れないようにする */
+  .overview-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

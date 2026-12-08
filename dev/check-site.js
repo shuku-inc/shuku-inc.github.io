@@ -92,8 +92,10 @@ for (const f of htmls) {
   for (const m of t.matchAll(/\b(?:href|src)=["']([^"'#?][^"']*)["']/gi)) {
     const u = m[1];
     if (/^(https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(u)) continue;
-    let target = u.startsWith("/") ? path.join(root, u) : path.resolve(path.dirname(f), u);
-    if (u.endsWith("/") || (fs.existsSync(target) && fs.statSync(target).isDirectory()))
+    // 版番号（?v=2）やページ内の位置（#…）はファイル名ではないので、除いてから存在を調べる
+    const file = u.split(/[?#]/)[0];
+    let target = file.startsWith("/") ? path.join(root, file) : path.resolve(path.dirname(f), file);
+    if (file.endsWith("/") || (fs.existsSync(target) && fs.statSync(target).isDirectory()))
       target = path.join(target, "index.html");
     if (!fs.existsSync(target)) {
       ng(`${rel(f)}: リンク切れ ${u}`);
