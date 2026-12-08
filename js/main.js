@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeaderCta();
   initMobileNav();
   initScrollReveal();
+  initCredo();
 });
 
 // ヘッダーの申込の案内は、開催日を過ぎたら隠す（終わったイベントへ誘導しないため）。
@@ -60,4 +61,20 @@ function initScrollReveal() {
   );
 
   targets.forEach((el) => observer.observe(el));
+}
+
+// 組織概要のクレド。各カードで常に1つの説明を見せ、題を押すと同じ場所で入れ替える（ADR 0015）。
+// 見た目の切り替えは CSS が aria-expanded を見て行うので、ここでは状態の付け替えだけをする。
+// 開いている題をもう一度押しても閉じない（閉じるとカードに空きができるため）。
+function initCredo() {
+  document.querySelectorAll(".credo__group").forEach((group) => {
+    const titles = group.querySelectorAll(".credo__title");
+    titles.forEach((title) => {
+      title.addEventListener("click", () => {
+        titles.forEach((other) => {
+          other.setAttribute("aria-expanded", String(other === title));
+        });
+      });
+    });
+  });
 }
