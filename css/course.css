@@ -1,0 +1,628 @@
+/* 講座ページ専用のスタイル。ホーム・組織概要と同じく、固定した背景の上に角丸の面を重ねて章を区切る。
+   このファイルは course/index.html だけが読み込むので、他のページには影響しない。 */
+
+/* ------------------------------------------------------------
+   背景と面（組織概要の about.css と同じ指定。ページごとにCSSを分けているため、ここにも書く）
+   ------------------------------------------------------------ */
+
+/* 画面より背の高い層を固定して、スクロールしても図形の背景が途切れないようにする */
+.site-bg {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 160vh;
+  background: url("../assets/backgrounds/nordic.svg") center top / cover no-repeat;
+  pointer-events: none;
+}
+
+.chapter {
+  padding: var(--space-4) 12px;
+
+  /* 「カリキュラムを見る」で移動したとき、固定ヘッダーに見出しが隠れないようにする */
+  scroll-margin-top: 108px;
+}
+
+.chapter > .container {
+  max-width: 1120px;
+  padding: var(--space-6) var(--space-5);
+  border-radius: 32px;
+  background: rgb(250 249 246 / 92%);
+  box-shadow: 0 30px 70px rgb(21 61 92 / 16%);
+}
+
+/* フッターはホームと同じ列組み。背景の上の面にする */
+.site-footer--wide {
+  margin-top: var(--space-5);
+  border-top: 0;
+  border-radius: 32px 32px 0 0;
+  background: var(--color-bg);
+}
+
+/* 読み上げにだけ伝える補足（「別の画面で開きます」など） */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------
+   1. ページの題：ホームの扉と同じく面を敷かず、背景の手前に置く
+   ------------------------------------------------------------ */
+.chapter > .course-head {
+  padding-top: var(--space-4);
+  padding-bottom: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------
+   2. 募集中の講座の箱
+   ------------------------------------------------------------ */
+
+/* 「現在募集中の講座」の小見出し。左に小さな丸を置き、受付中だと一目で分かるようにする */
+.course-open__label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  font-size: 1.1rem;
+  color: var(--color-blue);
+}
+
+.course-open__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #8fcdb8;
+  box-shadow: 0 0 0 5px rgb(143 205 184 / 30%);
+}
+
+/* 講座の中身。左に言葉、右に絵の2列 */
+.course-card {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+/* 詳細ページの概要：左に講座名と説明、右に日程の要点と申込ボタン */
+.course-card--summary {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.course-card--summary .course-facts {
+  margin-top: 0;
+}
+
+.course-title {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.3;
+}
+
+/* 「基礎編・全9回」は講座名の下に一段小さく添える */
+.course-title__sub {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.45em;
+  color: var(--color-gold-text);
+}
+
+.course-door__lead {
+  margin-top: var(--space-3);
+}
+
+/* 日程の要点。白いカードに3行で並べ、項目名の前にアイコンを置く */
+.course-facts {
+  display: grid;
+  gap: 4px;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-l);
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(21 61 92 / 8%);
+}
+
+.course-facts > div {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+  padding: 10px 0;
+}
+
+.course-facts > div + div {
+  border-top: 1px solid var(--color-gray);
+}
+
+.course-facts dt {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-blue);
+}
+
+.course-facts dt img {
+  width: 24px;
+  height: 24px;
+}
+
+.course-facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+
+
+/* 札の中の文が「見逃/し」「全9/回」のように語の途中で折り返さないよう、
+   文節の切れ目で改行させる（Chrome 系で効く。効かない環境でも表示は崩れない） */
+.course-facts dd {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+/* 形式の行は2段になるので、見出し（形式）を中央ではなく1段目の高さにそろえる */
+.course-facts > div:has(.course-modes) {
+  align-items: start;
+}
+
+.course-facts > div:has(.course-modes) dt {
+  padding-top: 2px;
+}
+
+/* 「毎週火曜（全9回）」はひとまとまりで読ませたいので、途中で折り返さない */
+.course-facts__keep {
+  white-space: nowrap;
+}
+/* 「形式」欄：ライブ参加と見逃し配信を、札つきの2行に分けて見せる。
+   1つの文に詰めると読みにくかったため、行の頭に色つきの札を置き、
+   本文の書き出し位置をそろえて目で追いやすくする */
+.course-modes {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-modes li {
+  display: grid;
+  /* 札の幅を固定し、2行の本文の書き出しをそろえる */
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.course-modes__tag {
+  display: inline-block;
+  padding: 2px 0;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-blue);
+}
+
+/* ライブは「募集中」の札と同じ淡い緑、見逃しはホームの3色の淡い黄 */
+.course-modes__tag--live {
+  background: #dff2ea;
+}
+
+.course-modes__tag--replay {
+  background: #fbefc6;
+}
+
+/* 「当日参加できない方へ」は誰向けかの補足なので、本文の下に小さく添える */
+.course-modes__note {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #4a5b6b;
+}
+.course-door__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* 絵の枠。正方形の絵なので枠も正方形にし、ホームの絵と同じ角丸と影をつける */
+.course-stage {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #c4eadb;
+  box-shadow: 0 24px 50px rgb(21 61 92 / 18%);
+}
+
+.course-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ------------------------------------------------------------
+   2. カリキュラム：3つの段階を横に並べる（ホームの3ステップと同じ淡い3色）
+   ------------------------------------------------------------ */
+/* 見出しが「る。」「ら。」だけ次の行に残らないよう、言葉の切れ目で釣り合いよく折り返す */
+.chapter .section-title {
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
+.course-note {
+  margin-top: var(--space-2);
+  font-size: 0.85rem;
+}
+
+.phases {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: var(--space-4) 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* 段階は左に段の名前、右に回を並べる帯にする */
+.phase {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3);
+  border-radius: var(--radius-l);
+}
+
+.phase--1 {
+  background: #dff2ea;
+}
+
+.phase--2 {
+  background: #fbefc6;
+}
+
+.phase--3 {
+  background: #dbe9f5;
+}
+
+.phase__title {
+  font-size: 1.1rem;
+}
+
+/* 「STEP 1」の札。ホームの段の番号と同じ紺の丸みのある札にする */
+.phase__num {
+  display: table;
+  margin: 0 0 8px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--color-navy);
+  color: var(--color-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* 各回。番号は ol の連番を使い、丸の中に入れる。日付は番号の右に小さく添える */
+.lessons {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lesson;
+}
+
+.phase--2 .lessons {
+  /* 2段目は第3回から始まる */
+  counter-reset: lesson 2;
+}
+
+.phase--3 .lessons {
+  /* 3段目は第8回から始まる */
+  counter-reset: lesson 7;
+}
+
+.lessons li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: var(--radius-s);
+  background: rgb(255 255 255 / 85%);
+  counter-increment: lesson;
+}
+
+.lessons li::before {
+  content: counter(lesson);
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-blue);
+  color: var(--color-bg);
+  font-family: var(--font-en);
+  font-weight: 600;
+}
+
+.lesson__date {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-gold-text);
+}
+
+/* ------------------------------------------------------------
+   3. 申込：ホームの最終章と同じく、中央に大きな申込ボタンを置く
+   ------------------------------------------------------------ */
+.course-apply {
+  text-align: center;
+}
+
+.course-apply__cta {
+  margin-top: var(--space-4);
+}
+
+.course-apply__cta .btn {
+  justify-content: center;
+  padding: 20px 72px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.course-apply__sub {
+  margin-top: var(--space-3);
+  font-size: 0.9rem;
+}
+
+.course-apply__sub a {
+  color: var(--color-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chapter a:focus-visible {
+  outline: 3px solid var(--color-gold-text);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------
+   3. 講座の考え方：屋根・2本の柱・土台の家の図
+   ------------------------------------------------------------ */
+.concept__lead {
+  margin-top: var(--space-3);
+  text-align: center;
+}
+
+.house {
+  max-width: 760px;
+  margin: var(--space-5) auto 0;
+}
+
+/* 屋根は紺の三角。柱と土台の幅にぴったり合わせて伸ばす */
+.house__roof {
+  display: block;
+  width: 100%;
+  height: 56px;
+  fill: var(--color-blue);
+}
+
+/* 上の段に柱2本、下の段に土台を横いっぱいに置く */
+.house__body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.house__body > li {
+  padding: var(--space-3);
+  border-radius: var(--radius-l);
+  text-align: center;
+}
+
+/* 柱と土台の地色。募集中の「AIでつくる」だけホームと同じ淡い緑にし、
+   準備中の2つはサイトの Light Gray にして、今申し込めるものを目立たせる */
+.house__pillar--make {
+  background: #dff2ea;
+}
+
+.house__pillar--build {
+  background: var(--color-gray);
+}
+
+.house__base {
+  grid-column: 1 / -1;
+  background: var(--color-gray);
+}
+
+.house__body h3 {
+  margin-top: 8px;
+  font-size: 1.2rem;
+}
+
+.house__body p {
+  margin-top: 8px;
+  /* 1文字だけ次の行に残らないよう、文節の切れ目で釣り合いよく折り返す */
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+/* 募集の状態を示す札。募集中は紺、準備中は枠だけにして差をつける */
+.house__status {
+  display: inline-block;
+  padding: 2px 12px;
+  border: 1px solid var(--color-navy);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.house__status--open {
+  background: var(--color-navy);
+  color: var(--color-bg);
+}
+
+/* ------------------------------------------------------------
+   下の階層のページの戻るボタン（design.md 5-4）
+   ------------------------------------------------------------ */
+
+/* 先頭の戻るボタン。ヘッダーのすぐ下、面の左端にそろえて置く */
+.back-nav {
+  max-width: 1120px;
+  margin: var(--space-3) auto 0;
+  padding: 0 12px;
+}
+
+.back-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid var(--color-navy);
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* ホバーは他のボタンと同じく、浮き上がりと影で返す */
+.back-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgb(21 61 92 / 15%);
+}
+
+.back-link:focus-visible {
+  outline: 3px solid var(--color-gold-text);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------
+   画面幅
+   ------------------------------------------------------------ */
+
+/* タブレット以下：扉は 絵 → 言葉 の順に1列、段階は縦に積む */
+@media (width <= 860px) {
+  .chapter > .container {
+    padding: var(--space-5) var(--space-3);
+    border-radius: 24px;
+  }
+
+  .course-card,
+  .course-card--summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .course-stage {
+    order: -1;
+    width: 100%;
+    max-width: 420px;
+    justify-self: center;
+    aspect-ratio: 4 / 3;
+  }
+
+  .phase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .lessons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* スマホ：申込ボタンを横幅いっぱいにして押しやすくする */
+@media (width <= 480px) {
+  .course-door__actions .btn,
+  .course-apply__cta .btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .course-apply__cta .btn {
+    padding: 18px 24px;
+  }
+
+  .course-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .house__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .house__roof {
+    height: 40px;
+  }
+}
+
+/* ------------------------------------------------------------
+   詳細ページ（course/detail/）だけで使う部品
+   ------------------------------------------------------------ */
+
+/* 講座のトップへ戻るボタン。カリキュラムの下の中央に置く */
+.course-back {
+  margin-top: var(--space-4);
+  text-align: center;
+}
+
+/* 詳細ページでは、メニューの「講座」に「今いる場所の親」の印（下線）をつける。
+   style.css の下線は aria-current="page" だけが対象なので、ここで "true" にも広げる */
+.nav-list a[aria-current="true"]::after {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-link {
+    transition: none;
+  }
+
+  .back-link:hover {
+    transform: none;
+    text-decoration: underline;
+  }
+}
+
+/* ------------------------------------------------------------
+   申込ページ（apply/）だけで使う部品。
+   申込ページも講座と同じ背景・面・箱で作り、サイト内の見た目をそろえる
+   ------------------------------------------------------------ */
+
+/* 題の下の一言。何のページかをすぐ伝える */
+.apply-lead {
+  margin-top: var(--space-2);
+}
+
+/* イベント名は講座名より長いので、一段小さくして2行ほどに収める。
+   文節の切れ目で折り返し、「ー！」などが1文字だけ次の行に落ちないようにする */
+.course-title--long {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+/* ページの最後の問い合わせ案内 */
+.apply-help {
+  margin-top: var(--space-4);
+}
