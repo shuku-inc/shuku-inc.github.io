@@ -626,3 +626,224 @@
 .apply-help {
   margin-top: var(--space-4);
 }
+
+/* ------------------------------------------------------------
+   イベントのページ（event/）だけで使う部品
+   ------------------------------------------------------------ */
+
+/* 共催の表記。札の下に小さく添える */
+.event-cohost {
+  margin-top: var(--space-2);
+  font-size: 0.85rem;
+  color: #4a5b6b;
+}
+
+/* 過去のイベントの小見出しの点は、募集中（緑）と区別してグレーにする */
+.course-open__dot--past {
+  background: #b9bfc6;
+}
+
+.past-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 過去のイベント1件分の札。札全体をリンクにし、押せることを右端の矢印で示す */
+.past-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  border-radius: var(--radius-l);
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(21 61 92 / 8%);
+  color: var(--color-navy);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.past-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgb(21 61 92 / 14%);
+}
+
+.past-item:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.past-item__date {
+  grid-column: 1;
+  font-size: 0.85rem;
+  color: var(--color-gold-text);
+  font-weight: 700;
+}
+
+.past-item__title {
+  grid-column: 1;
+  font-weight: 700;
+  word-break: auto-phrase;
+}
+
+/* 右端の矢印。2行分の高さの真ん中に置く */
+.past-item__more {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 1.4rem;
+  color: var(--color-blue);
+}
+
+/* ------------------------------------------------------------
+   お問い合わせのページ（contact/）だけで使う部品
+   ------------------------------------------------------------ */
+
+/* メールと公式LINEの札を横に2つ並べる。狭い画面では縦に積む */
+.contact-ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 連絡方法1つ分の札。アイコン→名前→宛先→ボタンを中央に縦に並べ、ボタンの高さを2枚でそろえる */
+.contact-way {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-l);
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(21 61 92 / 8%);
+  text-align: center;
+}
+
+.contact-way__icon {
+  width: 40px;
+  height: 40px;
+}
+
+.contact-way__title {
+  font-size: 1.2rem;
+}
+
+/* 宛先は長いメールアドレスでも札からはみ出さないよう、どこでも折り返せるようにする */
+.contact-way__value {
+  overflow-wrap: anywhere;
+  color: #4a5b6b;
+}
+
+/* ボタンを札の下端にそろえる（説明文の長さが違っても2枚のボタンが同じ高さに並ぶ） */
+.contact-way .btn {
+  margin-top: auto;
+}
+
+@media (max-width: 860px) {
+  .contact-ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .past-item {
+    transition: none;
+  }
+
+  .past-item:hover {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   過去のイベントのページ（event/2026-08-kids-ai/ など）だけで使う部品
+   ------------------------------------------------------------ */
+
+/* 「募集終了」の札と一言。開いてすぐ、今は申し込めない記録のページだと分かるようにする */
+.past-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: var(--space-2);
+  font-size: 0.85rem;
+  color: #4a5b6b;
+}
+
+.past-status__tag {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #b9bfc6;
+  color: var(--color-navy);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* 見どころ（初心者大歓迎・親子で学べる）は、枠線だけの小さな札で横に並べる */
+.past-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.past-points li {
+  padding: 4px 14px;
+  border: 1px solid var(--color-navy);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* ゲームの名前。埋め込みの真上に置く */
+.past-game__title {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: 1.2rem;
+}
+
+/* 参加要件と地図を左右に並べる。狭い画面では縦に積む */
+.past-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+  margin-top: var(--space-4);
+}
+
+.past-detail .course-facts {
+  margin-top: 0;
+}
+
+/* 地図は白い札と同じ角丸にし、要件の札と高さの印象をそろえる */
+.past-map .map-embed {
+  margin-top: 0;
+}
+
+.past-map .map-embed iframe {
+  height: 260px;
+}
+
+.past-map__link {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+/* Q&A は読みやすい幅に絞って中央に置く */
+.past-qa {
+  max-width: 760px;
+  margin: var(--space-4) auto 0;
+}
+
+@media (max-width: 860px) {
+  .past-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
