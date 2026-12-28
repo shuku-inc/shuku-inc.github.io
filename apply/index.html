@@ -6,14 +6,14 @@
     <title>申込 | SHUKU</title>
     <meta
       name="description"
-      content="SHUKUで現在募集中のイベントと講座の申込ページです。"
+      content="SHUKUで現在募集中の講座の申込ページです。"
     />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="SHUKU" />
     <meta property="og:title" content="申込 | SHUKU" />
     <meta
       property="og:description"
-      content="SHUKUで現在募集中のイベントと講座の申込ページです。"
+      content="SHUKUで現在募集中の講座の申込ページです。"
     />
     <meta property="og:url" content="https://shuku-inc.github.io/apply/" />
     <meta property="og:image" content="https://shuku-inc.github.io/assets/images/og-image.png" />
@@ -71,8 +71,8 @@
           </ul>
         </nav>
         <!-- 募集中の案内。data-until の翌日から main.js が隠す -->
-        <a href="../apply/index.html" class="header-cta" data-until="2026-12-27">
-          12/27@一宮 申込<span aria-hidden="true"> →</span>
+        <a href="../apply/index.html" class="header-cta" data-until="2027-01-12">
+          1/12開講 講座申込<span aria-hidden="true"> →</span>
         </a>
       </div>
     </header>
@@ -82,61 +82,11 @@
         <div class="container course-head reveal">
           <p class="section-eyebrow text-center en">ENTRY</p>
           <h1 class="section-title text-center">申込</h1>
-          <p class="apply-lead text-center">現在募集中のイベントと講座です。</p>
+          <p class="apply-lead text-center">現在募集中の講座です。</p>
         </div>
       </section>
 
-      <!-- 2. 募集中のイベント。小見出しから絵まで、1つの面（箱）にまとめる -->
-      <section class="chapter" aria-labelledby="open-event">
-        <div class="container reveal">
-          <h2 class="course-open__label" id="open-event">
-            <span class="course-open__dot" aria-hidden="true"></span>イベント
-          </h2>
-          <div class="course-card">
-            <div class="course-card__text">
-              <h3 class="course-title course-title--long">AIで実現！君も今日からゲームクリエイター！<span class="course-title__sub">中学生向けワークショップ</span></h3>
-              <p class="course-door__lead">
-                プログラミングの経験がなくても、AIと話しながら、自分だけのゲームをつくれます。保護者の方もぜひご一緒にどうぞ。
-              </p>
-              <dl class="course-facts">
-                <div>
-                  <dt><img src="../assets/illustrations/icons/icon-calendar.svg" alt="" />日時</dt>
-                  <dd>2026年12月27日（日） <span class="course-facts__keep en">13:00〜14:30</span></dd>
-                </div>
-                <div>
-                  <dt><img src="../assets/illustrations/icons/icon-map-pin.svg" alt="" />会場</dt>
-                  <dd>一宮市立神山公民館・大会議室<small class="course-modes__note">いちのみや中央プラザ1階</small></dd>
-                </div>
-                <div>
-                  <dt><img src="../assets/illustrations/icons/icon-people.svg" alt="" />対象</dt>
-                  <dd>中学生（未経験歓迎）／先着15名</dd>
-                </div>
-                <div>
-                  <dt><img src="../assets/illustrations/icons/icon-clipboard-check.svg" alt="" />締切</dt>
-                  <dd>12月20日<small class="course-modes__note">定員に達し次第、受付を終了します</small></dd>
-                </div>
-              </dl>
-              <p class="course-door__actions">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSddODeHAY1yPrPLhn1eJ6pQbp7YjYy4AIEL2dC9DXeSmC1eKg/viewform" target="_blank" rel="noopener" class="btn btn--primary"
-                  >申込はこちら<span class="visually-hidden">（イベントの申込フォームが別の画面で開きます）</span></a
-                >
-                <a href="../event/index.html" class="btn btn--ghost">詳細を見る</a>
-              </p>
-            </div>
-            <figure class="course-stage">
-              <img
-                src="../assets/illustrations/home/recruit.webp"
-                width="1254"
-                height="1254"
-                fetchpriority="high"
-                alt=""
-              />
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. 募集中の講座。講座一覧の箱と同じ中身にし、どこから見ても同じ案内になるようにする -->
+      <!-- 2. 募集中の講座。講座一覧の箱と同じ中身にし、どこから見ても同じ案内になるようにする -->
       <section class="chapter" aria-labelledby="open-course">
         <div class="container reveal">
           <h2 class="course-open__label" id="open-course">
@@ -189,7 +139,7 @@
                 src="../assets/illustrations/about/mission-people.webp"
                 width="900"
                 height="900"
-                loading="lazy"
+                fetchpriority="high"
                 alt=""
               />
             </figure>

@@ -651,7 +651,7 @@
   list-style: none;
 }
 
-/* 過去のイベント1件分の札。札全体をリンクにし、押せることを右端の矢印で示す */
+/* 過去のイベント1件分の札。詳細ページがある回は札全体をリンクにし、押せることを右端の矢印で示す */
 .past-item {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -666,7 +666,8 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.past-item:hover {
+/* 浮き上がる反応はリンクの札だけに付ける。詳細ページがない回の札を、押せると誤解されないようにするため */
+a.past-item:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgb(21 61 92 / 14%);
 }
@@ -755,7 +756,7 @@
     transition: none;
   }
 
-  .past-item:hover {
+  a.past-item:hover {
     transform: none;
   }
 }
