@@ -9,6 +9,7 @@
 # ----------------------------------------------------------------
 assets/illustrations/icons/*
 !assets/illustrations/icons/icon-calendar.svg
+!assets/illustrations/icons/icon-clock.svg
 !assets/illustrations/icons/icon-map-pin.svg
 !assets/illustrations/icons/icon-people.svg
 !assets/illustrations/icons/icon-yen.svg

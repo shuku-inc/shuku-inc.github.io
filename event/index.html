@@ -6,14 +6,14 @@
     <title>イベント | SHUKU</title>
     <meta
       name="description"
-      content="SHUKUの募集中のイベントと、過去のイベントの一覧です。"
+      content="SHUKUのイベントのお知らせと、過去のイベントの一覧です。"
     />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="SHUKU" />
     <meta property="og:title" content="イベント | SHUKU" />
     <meta
       property="og:description"
-      content="SHUKUの募集中のイベントと、過去のイベントの一覧です。"
+      content="SHUKUのイベントのお知らせと、過去のイベントの一覧です。"
     />
     <meta property="og:url" content="https://shuku-inc.github.io/event/" />
     <meta property="og:image" content="https://shuku-inc.github.io/assets/images/og-image.png" />
@@ -71,8 +71,8 @@
           </ul>
         </nav>
         <!-- 募集中の案内。data-until の翌日から main.js が隠す -->
-        <a href="../apply/index.html" class="header-cta" data-until="2026-12-27">
-          12/27@一宮 申込<span aria-hidden="true"> →</span>
+        <a href="../apply/index.html" class="header-cta" data-until="2027-01-12">
+          1/12開講 講座申込<span aria-hidden="true"> →</span>
         </a>
       </div>
     </header>
@@ -85,45 +85,21 @@
         </div>
       </section>
 
-      <!-- 2. 募集中のイベント。小見出しから絵まで、1つの面（箱）にまとめる -->
-      <section class="chapter" aria-labelledby="open-event">
+      <!-- 2. 次のイベント。募集がない間は準備中とし、次の知らせの受け取り先と、いま申し込める講座へつなぐ -->
+      <section class="chapter" aria-labelledby="next-event">
         <div class="container reveal">
-          <h2 class="course-open__label" id="open-event">
-            <span class="course-open__dot" aria-hidden="true"></span>現在募集中のイベント
+          <h2 class="course-open__label" id="next-event">
+            <span class="course-open__dot course-open__dot--past" aria-hidden="true"></span>次のイベント
           </h2>
           <div class="course-card">
             <div class="course-card__text">
-              <h3 class="course-title course-title--long">AIで実現！君も今日からゲームクリエイター！<span class="course-title__sub">中学生向けワークショップ</span></h3>
-              <p class="course-door__lead">
-                プログラミングの経験がなくても、AIと話しながら、自分だけのゲームをつくれます。保護者の方もぜひご一緒にどうぞ。
-              </p>
-              <dl class="course-facts">
-                <div>
-                  <dt><img src="../assets/illustrations/icons/icon-calendar.svg" alt="" />日時</dt>
-                  <dd>2026年12月27日（日） <span class="course-facts__keep en">13:00〜14:30</span></dd>
-                </div>
-                <div>
-                  <dt><img src="../assets/illustrations/icons/icon-map-pin.svg" alt="" />会場</dt>
-                  <dd>一宮市立神山公民館・大会議室<small class="course-modes__note">いちのみや中央プラザ1階</small></dd>
-                </div>
-                <div>
-                  <dt><img src="../assets/illustrations/icons/icon-people.svg" alt="" />対象</dt>
-                  <dd>中学生（未経験歓迎）／先着15名</dd>
-                </div>
-                <div>
-                  <dt><img src="../assets/illustrations/icons/icon-backpack.svg" alt="" />持ち物</dt>
-                  <dd>PC（Chromebookも可）と電源ケーブル</dd>
-                </div>
-                <div>
-                  <dt><img src="../assets/illustrations/icons/icon-clipboard-check.svg" alt="" />締切</dt>
-                  <dd>12月20日<small class="course-modes__note">定員に達し次第、受付を終了します</small></dd>
-                </div>
-              </dl>
-              <p class="event-cohost">共催：神山公民館家庭学習部</p>
+              <h3 class="course-title course-title--long">次のイベントは準備中です。</h3>
+              <p class="course-door__lead">決まりしだい、公式LINEでお知らせします。</p>
               <p class="course-door__actions">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSddODeHAY1yPrPLhn1eJ6pQbp7YjYy4AIEL2dC9DXeSmC1eKg/viewform" target="_blank" rel="noopener" class="btn btn--primary"
-                  >申込はこちら<span class="visually-hidden">（申込フォームが別の画面で開きます）</span></a
+                <a href="https://lin.ee/vqo7155" target="_blank" rel="noopener" class="btn btn--primary"
+                  >公式LINEを友だち追加<span class="visually-hidden">（別の画面で開きます）</span></a
                 >
+                <a href="../course/index.html" class="btn btn--ghost">募集中の講座を見る</a>
               </p>
             </div>
             <figure class="course-stage">
@@ -139,13 +115,20 @@
         </div>
       </section>
 
-      <!-- 3. 過去のイベント。1件ずつ横長の札にし、札全体を押せるリンクにする -->
+      <!-- 3. 過去のイベント。新しい順に1件ずつ横長の札にする。詳細ページがある回だけ、札全体を押せるリンクにする -->
       <section class="chapter" aria-labelledby="past-event">
         <div class="container reveal">
           <h2 class="course-open__label" id="past-event">
             <span class="course-open__dot course-open__dot--past" aria-hidden="true"></span>過去のイベント
           </h2>
           <ul class="past-list">
+            <!-- 詳細ページは、参加人数と写真がそろってから作る。それまではリンクにしない -->
+            <li>
+              <div class="past-item">
+                <span class="past-item__date">2026年12月27日（日）開催</span>
+                <span class="past-item__title">AIで実現！君も今日からゲームクリエイター！中学生向けワークショップ</span>
+              </div>
+            </li>
             <li>
               <a class="past-item" href="2026-08-kids-ai/index.html">
                 <span class="past-item__date">2026年8月15日（土）募集分</span>
