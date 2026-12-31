@@ -95,10 +95,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-.course-card--summary .course-facts {
-  margin-top: 0;
-}
-
 .course-title {
   font-size: clamp(2rem, 3.4vw, 3rem);
   line-height: 1.3;
@@ -116,6 +112,23 @@
   margin-top: var(--space-3);
 }
 
+/* 絵の枠。正方形の絵なので枠も正方形にし、ホームの絵と同じ角丸と影をつける */
+.course-stage {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #c4eadb;
+  box-shadow: 0 24px 50px rgb(21 61 92 / 18%);
+}
+
+.course-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* 日程の要点。白いカードに3行で並べ、項目名の前にアイコンを置く */
 .course-facts {
   display: grid;
@@ -125,6 +138,10 @@
   border-radius: var(--radius-l);
   background: #fff;
   box-shadow: 0 8px 24px rgb(21 61 92 / 8%);
+}
+
+.course-card--summary .course-facts {
+  margin-top: 0;
 }
 
 .course-facts > div {
@@ -153,16 +170,11 @@
   height: 24px;
 }
 
-.course-facts dd {
-  margin: 0;
-  font-weight: 700;
-}
-
-
-
 /* 札の中の文が「見逃/し」「全9/回」のように語の途中で折り返さないよう、
    文節の切れ目で改行させる（Chrome 系で効く。効かない環境でも表示は崩れない） */
 .course-facts dd {
+  margin: 0;
+  font-weight: 700;
   word-break: auto-phrase;
   text-wrap: pretty;
 }
@@ -180,6 +192,7 @@
 .course-facts__keep {
   white-space: nowrap;
 }
+
 /* 「形式」欄：ライブ参加と見逃し配信を、札つきの2行に分けて見せる。
    1つの文に詰めると読みにくかったため、行の頭に色つきの札を置き、
    本文の書き出し位置をそろえて目で追いやすくする */
@@ -193,6 +206,7 @@
 
 .course-modes li {
   display: grid;
+
   /* 札の幅を固定し、2行の本文の書き出しをそろえる */
   grid-template-columns: 4.5em minmax(0, 1fr);
   gap: 10px;
@@ -226,6 +240,7 @@
   font-weight: 500;
   color: #4a5b6b;
 }
+
 .course-door__actions {
   display: flex;
   flex-wrap: wrap;
@@ -233,26 +248,10 @@
   margin-top: var(--space-4);
 }
 
-/* 絵の枠。正方形の絵なので枠も正方形にし、ホームの絵と同じ角丸と影をつける */
-.course-stage {
-  margin: 0;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border-radius: 24px;
-  background: #c4eadb;
-  box-shadow: 0 24px 50px rgb(21 61 92 / 18%);
-}
-
-.course-stage img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 /* ------------------------------------------------------------
    2. カリキュラム：3つの段階を横に並べる（ホームの3ステップと同じ淡い3色）
    ------------------------------------------------------------ */
+
 /* 見出しが「る。」「ら。」だけ次の行に残らないよう、言葉の切れ目で釣り合いよく折り返す */
 .chapter .section-title {
   text-wrap: balance;
@@ -458,6 +457,7 @@
 
 .house__body p {
   margin-top: 8px;
+
   /* 1文字だけ次の行に残らないよう、文節の切れ目で釣り合いよく折り返す */
   word-break: auto-phrase;
   text-wrap: balance;
@@ -745,7 +745,7 @@ a.past-item:hover {
   margin-top: auto;
 }
 
-@media (max-width: 860px) {
+@media (width <= 860px) {
   .contact-ways {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -843,8 +843,78 @@ a.past-item:hover {
   margin: var(--space-4) auto 0;
 }
 
-@media (max-width: 860px) {
+@media (width <= 860px) {
   .past-detail {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ------------------------------------------------------------
+   プライバシーポリシー（privacy/）だけで使う部品
+   ------------------------------------------------------------ */
+
+/* 長い文を読むページなので、1行が長くなりすぎない幅に絞って中央に置く */
+.policy {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.policy h2 {
+  margin-top: var(--space-5);
+  font-size: 1.25rem;
+  color: var(--color-blue);
+}
+
+.policy h2:first-child {
+  margin-top: 0;
+}
+
+.policy p,
+.policy ul {
+  margin-top: var(--space-2);
+}
+
+.policy ul {
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+/* 文の途中のリンクは、色だけでは気づきにくいので下線を付ける */
+.policy p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.policy li + li {
+  margin-top: 6px;
+}
+
+/* いまの状態と切り替えボタンを1枚の白い札にまとめ、この2つが組だと分かるようにする */
+.policy-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-l);
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(21 61 92 / 8%);
+}
+
+/* display: flex が hidden 属性より優先されるので、隠すときの指定を明示する */
+.policy-switch[hidden] {
+  display: none;
+}
+
+.policy .policy-switch__status {
+  margin-top: 0;
+  font-weight: 700;
+}
+
+.policy .policy__date {
+  margin-top: var(--space-5);
+  font-size: 0.9rem;
+  text-align: right;
 }
