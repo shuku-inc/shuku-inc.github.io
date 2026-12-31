@@ -1,0 +1,115 @@
+/* ============================================================
+   プライバシーポリシー（privacy/）専用。
+   文章を読むためのページなので、背景の模様・メニュー・面の重ね方は使わず、
+   白い地にロゴと文章だけを置く（オーナー指示）
+   ============================================================ */
+
+.policy-page {
+  padding: 0;
+  background: #fff;
+}
+
+/* ロゴだけの帯。押すとホームへ戻る */
+.policy-head {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--color-gray);
+  text-align: center;
+}
+
+.policy-head__logo {
+  display: inline-block;
+}
+
+.policy-head svg {
+  display: block;
+  width: auto;
+  height: 56px;
+}
+
+/* 1行が長くなりすぎない幅に絞る */
+.policy {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.policy h1 {
+  padding: 0 0 8px;
+  border-bottom: 3px solid var(--color-blue);
+  font-size: 1.25rem;
+}
+
+/* 左の太い線で、節の始まりを見つけやすくする */
+.policy h2 {
+  margin-top: 40px;
+  padding-left: 10px;
+  border-left: 5px solid var(--color-blue);
+  font-size: 1.05rem;
+}
+
+.policy p,
+.policy ul {
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+}
+
+.policy ul {
+  padding-left: 1.6em;
+  list-style: disc;
+}
+
+.policy .policy__date {
+  text-align: right;
+}
+
+/* 文の途中のリンクは、色だけでは気づきにくいので下線を付ける */
+.policy-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* いまの状態と、切り替えの文字を1行に並べる */
+.policy-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+/* display: flex が hidden 属性より優先されるので、隠すときの指定を明示する */
+.policy-switch[hidden] {
+  display: none;
+}
+
+.policy .policy-switch__status {
+  margin: 0;
+}
+
+/* 枠のない、文中のリンクと同じ見た目にする。指で押しやすいよう、上下に見えない余白を取る */
+.policy-switch__button {
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.95rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* 読み上げソフトにだけ伝える文字。画面には出さない（course.css と同じ指定） */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.policy-foot {
+  padding: 20px;
+  border-top: 1px solid var(--color-gray);
+  font-size: 0.8rem;
+  text-align: center;
+}
