@@ -880,7 +880,7 @@ a.past-item:hover {
 }
 
 /* 文の途中のリンクは、色だけでは気づきにくいので下線を付ける */
-.policy p a {
+.policy-link {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
