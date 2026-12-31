@@ -68,11 +68,11 @@
   text-underline-offset: 3px;
 }
 
-/* いまの状態と切り替えボタンを1行に並べる */
+/* いまの状態と、切り替えの文字を1行に並べる */
 .policy-switch {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  gap: 0 16px;
   align-items: center;
   margin-top: 14px;
 }
@@ -84,7 +84,17 @@
 
 .policy .policy-switch__status {
   margin: 0;
-  font-weight: 700;
+}
+
+/* 枠のない、文中のリンクと同じ見た目にする。指で押しやすいよう、上下に見えない余白を取る */
+.policy-switch__button {
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.95rem;
+  color: inherit;
+  cursor: pointer;
 }
 
 /* 読み上げソフトにだけ伝える文字。画面には出さない（course.css と同じ指定） */
